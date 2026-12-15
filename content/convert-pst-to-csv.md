@@ -1,7 +1,7 @@
 ---
 title: "Convert PST to CSV with Bulk Conversion for IT Support and Migration Teams"
-meta_title: "Convert PST to CSV in Bulk: Outlook & Converter Methods"
-meta_description: "Learn how to convert PST to CSV with Outlook or in bulk. Export email and contacts, filter results, and validate CSV data for Excel or migration work."
+meta_title: "Convert PST to CSV: Bulk Emails & Outlook Contacts"
+meta_description: "Export PST contacts with classic Outlook, or batch-convert email fields to CSV with a PST converter. Compare methods, check encoding, and verify results."
 slug: "convert-pst-to-csv"
 primary_keyword: "Convert PST to CSV"
 secondary_keywords:
@@ -15,9 +15,17 @@ secondary_keywords:
 
 **User query:** I have multiple Outlook PST files containing emails and contacts that I want to review in Excel. How can I convert them to CSV format and access the relevant mailbox details?
 
-Converting PST files to CSV gives IT support and migration teams a practical way to review selected mailbox details in a spreadsheet. Outlook’s built-in Import/Export wizard can export one folder at a time, while a dedicated converter can process multiple PST files in a batch. For either method, choose the right folder, check the exported rows, and keep the original PST files as your source of record.
+**Quick answer:** To export contacts from a PST, open it in classic Outlook and use **File > Open & Export > Import/Export > Export to a file > Comma Separated Values**, then select its Contacts folder. For email messages or multiple PSTs, use a converter that reads PST files and exports email fields to CSV; Microsoft’s documented Outlook CSV workflow is for contacts, not a dependable email-to-CSV method. Keep the PST as the source copy.
 
-A PST stores Outlook items in folders. A CSV file, by contrast, is a table of text values that spreadsheet and database tools can read. The [Cigati PST Converter](https://www.cigatisolutions.com/pst-converter/) can load multiple PST files, preview mailbox items, apply date and duplicate filters, and export selected data to CSV. The steps below explain when to use Outlook and when bulk conversion may be more practical.
+A PST stores Outlook items in a mailbox folder structure. CSV is a plain-text table, so it can make selected fields easier to sort in Excel but does not preserve the complete mailbox. The [Cigati PST Converter](https://www.cigatisolutions.com/pst-converter/) advertises batch PST conversion, mailbox preview, date filtering, duplicate detection, and CSV export. Check the product guide and test the required fields on a sample before processing a production archive.
+
+| Your goal | Recommended route | Key limitation |
+|---|---|---|
+| Export contacts from one PST using classic Outlook | Outlook’s built-in CSV wizard | Select the PST’s Contacts folder; review field mapping and encoding. |
+| Export email messages or process several PSTs | A PST reader/converter that explicitly supports email-to-CSV and batch input | Verify the output columns, attachment handling, limits, and privacy terms before use. |
+| Preserve complete messages, attachments, or folder structure | Keep the PST or choose an email/archive format designed for those items | CSV is a selected-field report, not a mailbox archive. |
+
+For the Outlook contact workflow, see [Microsoft’s instructions for exporting contacts](https://support.microsoft.com/en-us/outlook/people/import-or-export-contacts-in-outlook-using-a-csv-file). The article below separates that documented workflow from email extraction so you can choose the right method.
 
 ## What a CSV export can—and cannot—contain
 
@@ -45,44 +53,38 @@ Before starting, confirm the following:
 
 If you still need to create the PST from an Exchange primary mailbox, follow our guide on [exporting the primary mailbox to PST](https://www.cigatisolutions.com/blog/export-primary-mailbox-to-pst/).
 
-## Manual method: export PST to CSV with classic Outlook
+## Export contacts from a PST to CSV with classic Outlook
 
-The Outlook wizard is a reasonable choice when you have classic Outlook installed and need to export a small number of folders. If the PST is not already visible in Outlook, open it first.
+Classic Outlook’s built-in Import/Export wizard is suitable for a contact handoff when the PST is accessible in Outlook. Microsoft’s current instructions describe exporting a Contacts folder to CSV; do not rely on this contact workflow to turn email messages into a CSV report. If your requirement is email fields such as sender, subject, and date, use the bulk-conversion method below and confirm the converter supports those message fields.
 
-1. In classic Outlook, select **File > Open & Export > Open Outlook Data File**.
-2. Browse to the PST and open it. Its folders should appear in the folder pane.
-3. Select **File > Open & Export > Import/Export**.
-4. Choose **Export to a file**, then select **Next**.
-5. Choose **Comma Separated Values**, then select **Next**.
-6. Select the folder to export. If the wizard offers an option to include subfolders, use it only if those folders are in scope and you have confirmed the expected output.
-7. Select **Browse**, choose a secure destination, and enter a file name.
-8. Confirm the destination and field-mapping or export prompts, if shown, then select **Finish** to start the export.
+1. In classic Outlook, select **File > Open & Export > Open Outlook Data File** and open the PST. If it is already listed in Outlook, skip this step.
+2. Select **File > Open & Export > Import/Export**.
+3. Choose **Export to a file**, then select **Next**.
+4. Choose **Comma Separated Values**, then select **Next**.
+5. In the folder list, select the PST’s **Contacts** folder, then select **Next**.
+6. Choose **Browse**, select a secure destination, and enter a file name. Confirm the destination and select **Next**.
+7. If you need specific contact columns or a particular column order, select **Map Custom Fields** and review the mapping.
+8. Select **Finish** to start the export. Find the CSV and check a few records and fields before importing it elsewhere.
 
-Wizard labels and available options can vary by Outlook version. Export a small test folder first, then open the resulting CSV to confirm that the expected columns and records are present. If you need additional folders, repeat the process for each folder that the wizard does not include in the first export.
+Microsoft notes that the classic Outlook wizard exports one Contacts folder at a time. Steps and labels differ by Outlook version. For New Outlook, use **People > Manage contacts > Export contacts** and choose a folder. That workflow exports contacts already available in New Outlook; it does not read a local PST on its own. See Microsoft’s [Outlook CSV guidance](https://support.microsoft.com/en-us/outlook/people/import-or-export-contacts-in-outlook-using-a-csv-file) for current version-specific instructions.
 
-### How to export contacts from Outlook to CSV
-
-To **export contacts from Outlook to CSV**, select the Contacts folder in the PST when you reach the folder-selection step. Selecting Inbox instead exports email-related records, not contact records. Check the exported columns for the fields your receiving system expects; different applications may use different names or formats for similar contact fields.
-
-New Outlook uses a separate workflow: open **People**, choose **Manage contacts > Export contacts**, select the relevant folder, and export. The resulting file is saved to Downloads. This exports contacts available in New Outlook; it is not a substitute for opening and exporting contacts from a PST stored on your computer.
-
-If Excel displays garbled characters, import the file using **Data > From Text/CSV**, choose an encoding that renders the names correctly, and save a UTF-8 CSV copy if that format is suitable for the destination system. Always check a few names that use accented or non-Latin characters before handing off the file.
+If Excel displays garbled characters, use **Data > From Text/CSV** and choose an encoding that renders the names correctly. Microsoft recommends UTF-8 for best results when importing CSV contacts into New Outlook. Check accented and non-Latin names before handing off the file.
 
 ## Outlook PST to CSV wizard: practical limitations
 
-Outlook’s wizard has the advantage of being included with classic Outlook, but it can take extra time for larger jobs:
+The built-in Outlook CSV wizard is documented by Microsoft as a contact-export workflow. It can be a good fit for a small contact handoff, but it is not the right recommendation for extracting email messages from PST files. Keep these distinctions in mind:
 
-- **Folder-by-folder work:** The wizard asks you to select a folder. Depending on the version and available subfolder option, additional folders may need separate exports.
-- **Repeated exports:** If you have several PST files and many in-scope folders, you may need to repeat the export and then consolidate the resulting CSV files.
-- **Outlook dependency:** The built-in workflow requires classic Outlook. New Outlook does not provide the same PST Import/Export wizard.
-- **Attachment and formatting limits:** CSV is a text table, not an email archive. It does not preserve message formatting or embed attachments.
-- **Cleanup and validation:** Duplicate handling and cross-file reconciliation may require additional review in Excel or another tool.
+- **Contacts:** Select the Contacts folder and review custom field mapping. The wizard exports one folder at a time.
+- **Email messages:** Do not assume the contact-export instructions will create a useful CSV of Inbox or Sent Items messages. Use a PST reader that explicitly supports exporting email items and verify the resulting fields.
+- **Outlook version:** Classic Outlook has the documented Import/Export wizard. New Outlook’s People export handles contacts available in New Outlook; it does not independently read a local PST.
+- **Mailbox fidelity:** CSV does not embed attachments or retain original message formatting and the complete PST hierarchy.
+- **Multiple files:** Repeating contact exports across PST files creates extra consolidation and reconciliation work.
 
-For one or two folders, these limits may be manageable. For a migration inventory or audit involving many files, a bulk workflow can reduce repetitive selection and export steps.
+For a few contacts, Outlook is often sufficient. For email-message fields or multi-file jobs, select a tool based on the exact item types and output fields you need.
 
 ## Convert PST files to CSV in bulk with a PST converter
 
-The Cigati PST Converter supports adding multiple PST files or selecting a folder of PST files without requiring Outlook to be installed, according to the product workflow. It lets users preview mailbox items, choose an export format, and configure available filters before export. This can be useful when a team needs to export selected email or contact data from multiple PSTs in one job.
+The Cigati PST Converter product page states that the software can process multiple PST files without Outlook, preview mailbox data, and export email data to CSV. Its product guide describes date-range filtering and duplicate controls. These are vendor-described capabilities, so confirm the current version supports the item types and fields your job requires. The product page also says the converter supports healthy PST files and directs users with corrupted or inaccessible files to a separate repair tool; do not treat conversion and repair as the same operation.
 
 ### Quick steps to convert PST to CSV
 
@@ -114,10 +116,11 @@ Do not assume every setting applies to every item type or export format. Test th
 | Requirement | Classic Outlook wizard | Dedicated PST converter |
 |---|---|---|
 | Outlook installation | Classic Outlook is required for the PST Import/Export wizard | The product workflow is designed to read PST files without Outlook |
-| Typical scope | A selected folder per export; subfolder behavior depends on wizard options | Multiple PST files or a folder can be added for a batch |
-| Attachments | Not included as CSV content | May offer separate attachment export options |
-| Duplicate handling | Usually requires manual review or separate cleanup | May include duplicate detection; check criteria and results |
-| Cost | Included with Outlook, subject to your Microsoft license | The vendor advertises a free demo limited to 50 items per folder and a paid full license; confirm current terms with the vendor |
+| Typical scope | A Contacts folder per export, as documented by Microsoft | Product page advertises multiple PSTs and email CSV export |
+| Email messages | Do not use the documented contact-export workflow as an email-to-CSV method | Product page lists an “Extract All Emails in CSV” feature; verify needed fields in a test |
+| Attachments | CSV does not contain the original attachment files | Product page describes attachment export options; check CSV/attachment behavior for the selected format |
+| Duplicate handling | May require separate review when consolidating files | Product page describes duplicate email detection; check criteria and outcomes |
+| Cost | Included with Outlook, subject to your Microsoft license | Vendor advertises a demo limited to the first 50 items per folder; confirm current license terms |
 
 Choose the Outlook wizard when the job is small and you already use classic Outlook. Consider a dedicated tool when repeated, multi-file exports and preview or filtering controls are important. In either case, check the result against the source rather than assuming a successful export means every required item was included.
 
@@ -128,7 +131,7 @@ A CSV can be easy to share—and easy to expose—so validate the output before 
 - **Compare counts:** Reconcile the number of exported records with the source folders, accounting for any date range, selected folders, or duplicate filters. Use Excel’s row count or a table rather than counting physical text lines; quoted fields can contain line breaks.
 - **Review representative rows:** Check sender, recipient, subject, dates, contact details, and any required identifiers.
 - **Check character encoding:** Spot-check names and subjects containing non-English characters, particularly if the file will be opened by a different application.
-- **Watch spreadsheet limits:** Excel worksheets support up to 1,048,576 rows. If an export approaches that limit, split it into appropriately scoped batches and verify each output.
+- **Watch spreadsheet limits:** An Excel worksheet supports up to 1,048,576 rows. If an export approaches that limit, split it into appropriately scoped batches and verify each output ([Microsoft’s Excel limits](https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3)).
 - **Protect the output:** Store the file in an access-controlled location, share only with authorized recipients, and remove unnecessary copies according to your retention policy.
 - **Record the settings:** For recurring exports, document the source PSTs, folders, date range, duplicate criteria, and output format so another technician can reproduce the process.
 
@@ -136,23 +139,27 @@ If the required destination is another mail archive rather than a spreadsheet, C
 
 ## Example: preparing PST data for an audit
 
-Suppose an administrator needs an inventory of messages from several staff PST files for an internal audit. With the Outlook wizard, the administrator may have to repeat folder selection and export for each PST and then reconcile the separate CSV files. With a bulk converter, the administrator can add the in-scope PSTs together, preview the folders, apply the approved date range and duplicate criteria, and export the selected email details to CSV.
+Suppose an administrator needs an inventory of messages from several staff PST files for an internal audit. Outlook’s documented CSV wizard is intended for contacts, so it is not the email-extraction route. A converter that explicitly supports email-to-CSV can be evaluated on a representative PST: confirm which message fields it exports, whether attachments are separate, and how date and duplicate settings affect counts. Then reconcile a sample before processing the remaining in-scope files.
 
 The important control is the review step: compare the output against expected folder counts, confirm that the intended fields are present, and retain the original PSTs. The CSV supports sorting and analysis in Excel; it should not be treated as a complete evidentiary copy of the original mailbox.
 
 ## Conclusion
 
-Converting a small PST export to CSV is manageable with classic Outlook’s Import/Export wizard, one folder at a time. When a job involves multiple PST files, a dedicated converter can make the selection and export process more efficient by supporting batch input, mailbox preview, and available filters. Before sharing the results, validate record counts and character encoding, secure the CSV, and keep the original PST files. If contacts are the goal, select the Contacts folder and confirm that the exported fields match the receiving system.
+For contacts, classic Outlook provides a documented CSV export workflow: open the PST, select its Contacts folder, map fields if needed, and verify the file. For email messages or multiple PSTs, use a converter whose current product documentation explicitly confirms email-to-CSV and batch support. CSV stores selected fields, not a complete mailbox. Validate the output, secure the exported data, and retain the original PST files.
 
 ## Frequently asked questions
 
 ### How can I convert PST to CSV without installing Microsoft Outlook?
 
-Use a PST conversion tool that reads PST files directly and supports CSV output. Add the PST, select the required mailbox folder, choose CSV, and export. Verify that the tool supports your file’s password or protection state before starting.
+Use a tool that explicitly supports direct PST reading and email-to-CSV export, then verify its password and file-state support before starting. Microsoft’s documented Outlook CSV wizard is for contacts; it is not a general email-message export workflow. Keep the original PST and check sample output before relying on the CSV.
 
 ### How do I convert multiple PST files to CSV in bulk?
 
-In a bulk converter, use its file-selection or folder-selection option to add the PSTs, choose the required folders and CSV as the output format, set any needed filters, then start the export. Review a sample output and reconcile counts before using the complete batch.
+Choose a converter whose current product documentation confirms batch PST input and CSV export for the Outlook item type you need. Add the PSTs, select the relevant items, set any approved filters, and export. Test one representative file first and reconcile counts before running the full batch.
+
+### Can I export email messages from a PST to CSV with Outlook?
+
+Microsoft’s documented Outlook CSV wizard is for exporting contacts, not a reliable email-message-to-CSV workflow. To get email fields such as sender, recipient, subject, and date into a spreadsheet, use a PST reader that explicitly supports email-to-CSV export and verify the columns in a test file.
 
 ### How can I export contacts from an Outlook PST to CSV for Excel or a CRM?
 
@@ -180,4 +187,4 @@ Some converters offer duplicate detection. Review the available matching fields 
 
 ### Can I convert password-protected or corrupted PST files to CSV?
 
-Requirements vary by tool. A password-protected PST may need to be unlocked or supplied with its password. A corrupted PST may require repair before conversion; do not assume a converter will repair it. Test the file and confirm the vendor’s current support guidance before processing a production mailbox.
+Support varies by tool. Confirm whether it can open the specific password-protected or locked file before conversion. A corrupted or inaccessible PST may need repair first; Cigati’s product page says its converter supports healthy files and refers users to a separate repair product for corrupted or inaccessible files. Work on a copy and verify current vendor guidance before handling production data.
